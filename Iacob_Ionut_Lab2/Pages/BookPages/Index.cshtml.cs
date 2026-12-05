@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -23,7 +23,9 @@ namespace Iacob_Ionut_Lab2.Pages.BookPages
 
         public async Task OnGetAsync()
         {
-            Book = await _context.Book.ToListAsync();
+            Book = await _context.Book
+                .Include(b => b.Publisher)
+                .ToListAsync();
         }
     }
 }
