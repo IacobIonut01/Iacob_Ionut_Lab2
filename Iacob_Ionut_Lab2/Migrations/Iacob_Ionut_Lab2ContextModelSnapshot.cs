@@ -16,7 +16,7 @@ partial class Iacob_Ionut_Lab2ContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261205103801_Authors";
+    public override string LastMigrationId => "20261205103921_BookCategoryModif";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -81,6 +81,46 @@ partial class Iacob_Ionut_Lab2ContextModelSnapshot : ModelSnapshot
                 b.ToTable("Book");
             });
 
+        modelBuilder.Entity("Iacob_Ionut_Lab2.Models.BookCategory", b =>
+            {
+                var iD = b.Property<int>("ID")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(iD);
+
+                b.Property<int>("BookID")
+                    .HasColumnType("int");
+
+                b.Property<int>("CategoryID")
+                    .HasColumnType("int");
+
+                b.HasKey("ID");
+
+                b.HasIndex("BookID");
+
+                b.HasIndex("CategoryID");
+
+                b.ToTable("BookCategory");
+            });
+
+        modelBuilder.Entity("Iacob_Ionut_Lab2.Models.Category", b =>
+            {
+                var iD = b.Property<int>("ID")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(iD);
+
+                b.Property<string>("CategoryName")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.HasKey("ID");
+
+                b.ToTable("Category");
+            });
+
         modelBuilder.Entity("Iacob_Ionut_Lab2.Models.Publisher", b =>
             {
                 var iD = b.Property<int>("ID")
@@ -113,9 +153,38 @@ partial class Iacob_Ionut_Lab2ContextModelSnapshot : ModelSnapshot
                 b.Navigation("Publisher");
             });
 
+        modelBuilder.Entity("Iacob_Ionut_Lab2.Models.BookCategory", b =>
+            {
+                b.HasOne("Iacob_Ionut_Lab2.Models.Book", "Book")
+                    .WithMany("BookCategories")
+                    .HasForeignKey("BookID")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.HasOne("Iacob_Ionut_Lab2.Models.Category", "Category")
+                    .WithMany("BookCategories")
+                    .HasForeignKey("CategoryID")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("Book");
+
+                b.Navigation("Category");
+            });
+
         modelBuilder.Entity("Iacob_Ionut_Lab2.Models.Author", b =>
             {
                 b.Navigation("Books");
+            });
+
+        modelBuilder.Entity("Iacob_Ionut_Lab2.Models.Book", b =>
+            {
+                b.Navigation("BookCategories");
+            });
+
+        modelBuilder.Entity("Iacob_Ionut_Lab2.Models.Category", b =>
+            {
+                b.Navigation("BookCategories");
             });
 
         modelBuilder.Entity("Iacob_Ionut_Lab2.Models.Publisher", b =>
