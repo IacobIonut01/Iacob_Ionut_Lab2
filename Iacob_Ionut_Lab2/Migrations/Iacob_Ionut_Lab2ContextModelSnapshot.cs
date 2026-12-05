@@ -16,7 +16,7 @@ partial class Iacob_Ionut_Lab2ContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261205103642_Publisher";
+    public override string LastMigrationId => "20261205103801_Authors";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -27,6 +27,27 @@ partial class Iacob_Ionut_Lab2ContextModelSnapshot : ModelSnapshot
 
         SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+        modelBuilder.Entity("Iacob_Ionut_Lab2.Models.Author", b =>
+            {
+                var iD = b.Property<int>("ID")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(iD);
+
+                b.Property<string>("FirstName")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<string>("LastName")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.HasKey("ID");
+
+                b.ToTable("Author");
+            });
+
         modelBuilder.Entity("Iacob_Ionut_Lab2.Models.Book", b =>
             {
                 var iD = b.Property<int>("ID")
@@ -35,9 +56,8 @@ partial class Iacob_Ionut_Lab2ContextModelSnapshot : ModelSnapshot
 
                 SqlServerPropertyBuilderExtensions.UseIdentityColumn(iD);
 
-                b.Property<string>("Author")
-                    .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                b.Property<int?>("AuthorID")
+                    .HasColumnType("int");
 
                 b.Property<decimal>("Price")
                     .HasColumnType("decimal(6, 2)");
@@ -53,6 +73,8 @@ partial class Iacob_Ionut_Lab2ContextModelSnapshot : ModelSnapshot
                     .HasColumnType("nvarchar(max)");
 
                 b.HasKey("ID");
+
+                b.HasIndex("AuthorID");
 
                 b.HasIndex("PublisherID");
 
@@ -78,11 +100,22 @@ partial class Iacob_Ionut_Lab2ContextModelSnapshot : ModelSnapshot
 
         modelBuilder.Entity("Iacob_Ionut_Lab2.Models.Book", b =>
             {
+                b.HasOne("Iacob_Ionut_Lab2.Models.Author", "Author")
+                    .WithMany("Books")
+                    .HasForeignKey("AuthorID");
+
                 b.HasOne("Iacob_Ionut_Lab2.Models.Publisher", "Publisher")
                     .WithMany("Books")
                     .HasForeignKey("PublisherID");
 
+                b.Navigation("Author");
+
                 b.Navigation("Publisher");
+            });
+
+        modelBuilder.Entity("Iacob_Ionut_Lab2.Models.Author", b =>
+            {
+                b.Navigation("Books");
             });
 
         modelBuilder.Entity("Iacob_Ionut_Lab2.Models.Publisher", b =>
